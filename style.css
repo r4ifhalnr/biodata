@@ -1,0 +1,519 @@
+:root {
+  --bg-dark: #060606;
+  --bg-card: #101012;
+  --maroon: #86141b;
+  --maroon-dark: #6b0e14;
+  --gold: #d4af37;
+  --text-white: #ffffff;
+  --text-muted: #c8c8cc;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  line-height: 1.6;
+  min-width: 1160px;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: auto;
+}
+
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('download (1).png');
+  background-size: 420px auto;
+  background-repeat: repeat;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: -2;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+a:hover {
+  color: #f3d266;
+}
+
+.container {
+  width: 1160px;
+  min-width: 1160px;
+  margin: 0 auto;
+}
+
+
+.site-header {
+  padding: 1.25rem 0 0.75rem;
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand-logos {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-polban {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-mu {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.site-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.25rem;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.25rem 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--text-white);
+  border: none;
+  background: transparent;
+}
+
+.poster-wrapper {
+  padding: 2.2rem 0 1.5rem;
+}
+
+.poster-banner {
+  position: relative;
+  background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+  padding: 2.6rem 2.8rem;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow: visible;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+}
+
+.poster-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+  font-size: clamp(10rem, 24vw, 20rem);
+  line-height: 0.85;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.14);
+  user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.poster-left {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 500px;
+  min-width: 500px;
+}
+
+.breadcrumb-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+}
+
+.hero-name {
+  font-family: 'Bebas Neue', 'Oswald', Impact, 'Arial Narrow', sans-serif;
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.hero-name span {
+  display: block;
+}
+
+/* Foto utama menonjol di atas garis atas banner merah */
+.poster-portrait-area {
+  --portrait-bottom-overhang: 90px;
+  position: absolute;
+  z-index: 3;
+  right: 180px;
+  bottom: calc(0px - var(--portrait-bottom-overhang));
+}
+
+.portrait-img {
+  height: 550px;
+  width: auto;
+  object-fit: cover;
+  clip-path: inset(0 0 var(--portrait-bottom-overhang) 0);
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+}
+
+/* Kolom kanan: foto kelas kecil di pojok atas + angka 07 */
+.poster-right {
+  position: absolute;
+  top: 2.6rem;
+  right: 2.8rem;
+  bottom: 2.6rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  align-self: stretch;
+  min-width: 145px;
+}
+
+.inset-photo {
+  position: absolute;
+  top: -1.1rem;
+  right: -2.8rem;
+  width: 120px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.squad-number {
+  font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+  font-size: clamp(3.4rem, 5.5vw, 4.8rem);
+  line-height: 0.9;
+  color: var(--text-white);
+  letter-spacing: 0.04em;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+/* Baris 4 biodata persis di bawah banner merah */
+.biodata-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 1.65rem 0.4rem 1.2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.biodata-item .bio-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+
+.biodata-item .bio-value {
+  font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--text-white);
+}
+
+/* =========================================================
+   SECTION TAMBAHAN (Memenuhi Syarat Tugas 10: h2, ul, ol, tautan)
+   ========================================================= */
+.details-section {
+  padding: 2rem 0 3rem;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.info-card {
+  background: linear-gradient(180deg, rgba(22, 22, 25, 0.95) 0%, rgba(12, 12, 14, 0.98) 100%);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--maroon);
+  padding: 1.5rem;
+  border-radius: 4px;
+}
+
+.info-card h2 {
+  font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+  font-size: 1.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.45rem;
+}
+
+.styled-list {
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.styled-list li {
+  margin-bottom: 0.6rem;
+}
+
+.styled-list li::marker {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.styled-list strong {
+  color: var(--text-white);
+}
+
+.card-desc {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  margin-bottom: 1.15rem;
+}
+
+.action-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skills-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.skill-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--gold);
+  border-radius: 4px;
+  padding: 0.85rem;
+}
+
+.skill-box h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  margin-bottom: 0.45rem;
+}
+
+.skill-box p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.btn {
+  display: inline-block;
+  text-align: center;
+  padding: 0.72rem 1.1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background-color: var(--maroon);
+  color: var(--text-white);
+  border-color: var(--maroon);
+}
+
+.btn-primary:hover {
+  background-color: #a31821;
+  color: var(--text-white);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.btn-outline:hover {
+  background-color: rgba(212, 175, 55, 0.14);
+  color: #f3d266;
+}
+
+/* =========================================================
+   HALAMAN KONTAK (kontak.html)
+   ========================================================= */
+.contact-page {
+  padding: 2rem 0 3.5rem;
+}
+
+.contact-banner {
+  background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+  padding: 2rem 2.2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+}
+
+.contact-banner h1 {
+  font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--text-white);
+  margin-top: 0.4rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+}
+
+.contact-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.contact-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.contact-list li:last-child {
+  border-bottom: none;
+}
+
+.contact-list .label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.contact-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.contact-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--text-white);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 1.4rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
